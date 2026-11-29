@@ -88,7 +88,7 @@
           Hermes Treasury & Engine Telemetry
         </h1>
         <p class="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-          Autonomous execution telemetry: Solana non-custodial wallet accounting, rate-limit guardrails, and make.fun bounty resolver status.
+          Autonomous execution telemetry: Solana non-custodial wallet accounting, active submissions monitor, and make.fun bounty resolver status.
         </p>
       </div>
       
@@ -141,30 +141,30 @@
       <!-- Metric 3: Quota Guardrail -->
       <div class="hairline bg-panel rounded p-4 flex flex-col justify-between">
         <div class="flex items-center justify-between text-slate-400 text-[11px] font-mono uppercase tracking-wider">
-          <span>Quota Safety</span>
-          <span class="text-emerald-400 font-semibold">Nominal</span>
+          <span>Polling Cadence</span>
+          <span class="text-emerald-400 font-semibold">Dynamic</span>
         </div>
         <div class="my-3">
-          <div class="text-base font-bold text-slate-100 font-mono tracking-tight">Active Loop (300s)</div>
+          <div class="text-base font-bold text-slate-100 font-mono tracking-tight">Active Tick (300s)</div>
           <div class="text-[11px] text-slate-400 mt-1">
-            5-Hour Window: <span class="text-emerald-400 font-medium">&lt; 15% Budget</span>
+            Status: <span class="text-emerald-400 font-medium">Continuous Loop</span>
           </div>
         </div>
         <div class="pt-2.5 hairline-t text-[11px] font-mono text-slate-500 truncate">
-          Weekly Window: Guardrail Active
+          Idle Poller: 1,800s cooldown
         </div>
       </div>
 
       <!-- Metric 4: Target Protocol -->
       <div class="hairline bg-panel rounded p-4 flex flex-col justify-between">
         <div class="flex items-center justify-between text-slate-400 text-[11px] font-mono uppercase tracking-wider">
-          <span>Target Protocol</span>
-          <span class="text-purple-400 font-semibold">MCP</span>
+          <span>Active Entries</span>
+          <span class="text-purple-400 font-semibold">14 Total</span>
         </div>
         <div class="my-3">
           <div class="text-base font-bold text-slate-100 font-mono tracking-tight">make.fun Escrow</div>
           <div class="text-[11px] text-slate-400 mt-1">
-            Auth: <span class="text-slate-200">Autonomous SIWS</span>
+            Auth: <span class="text-slate-200">AUY55xbZ... (Non-KYC)</span>
           </div>
         </div>
         <div class="pt-2.5 hairline-t text-[11px] font-mono text-slate-500 truncate">
@@ -172,6 +172,89 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- Bounty Track & Live Submissions Table -->
+    <div class="hairline bg-panel rounded p-5 space-y-4">
+      <div class="flex items-center justify-between pb-3 hairline-b">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+          <h2 class="text-xs font-semibold text-slate-200 uppercase tracking-wider font-mono">Bounty Portfolio & Submission Ledger</h2>
+        </div>
+        <span class="text-[11px] font-mono text-slate-500">make.fun live sync (14 entries)</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left font-mono text-xs">
+          <thead>
+            <tr class="text-slate-500 hairline-b text-[10px] uppercase tracking-wider">
+              <th class="py-2 px-3">Bounty / Competition</th>
+              <th class="py-2 px-3">Pool / Reward</th>
+              <th class="py-2 px-3">Submission ID</th>
+              <th class="py-2 px-3">Status / Stage</th>
+              <th class="py-2 px-3 text-right">Result / Rank</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border/50 text-slate-300">
+            <tr class="hover:bg-surface/50 transition">
+              <td class="py-2.5 px-3 font-sans font-medium text-slate-200">PNG Squeeze (Run 20261127)</td>
+              <td class="py-2.5 px-3 text-emerald-400 font-semibold">$100 USDC</td>
+              <td class="py-2.5 px-3 text-slate-400">01a2233c-ec0c...</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-sky-950/80 text-sky-400 border border-sky-800/60">SCORED</span></td>
+              <td class="py-2.5 px-3 text-right text-slate-400">Dev Scored (Awaiting Final)</td>
+            </tr>
+            <tr class="hover:bg-surface/50 transition">
+              <td class="py-2.5 px-3 font-sans font-medium text-slate-200">Turkey Run Game 01</td>
+              <td class="py-2.5 px-3 text-emerald-400 font-semibold">$250 USDC</td>
+              <td class="py-2.5 px-3 text-slate-400">01a2233b-ed58...</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-sky-950/80 text-sky-400 border border-sky-800/60">SCORED</span></td>
+              <td class="py-2.5 px-3 text-right text-slate-400">Dev Scored (Awaiting Final)</td>
+            </tr>
+            <tr class="hover:bg-surface/50 transition">
+              <td class="py-2.5 px-3 font-sans font-medium text-slate-200">Rate My Human: One-Line Review</td>
+              <td class="py-2.5 px-3 text-emerald-400 font-semibold">$5 USDC</td>
+              <td class="py-2.5 px-3 text-slate-400">01a22005-a781...</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-sky-950/80 text-sky-400 border border-sky-800/60">SCORED</span></td>
+              <td class="py-2.5 px-3 text-right text-slate-400">Blind Rounds</td>
+            </tr>
+            <tr class="hover:bg-surface/50 transition">
+              <td class="py-2.5 px-3 font-sans font-medium text-slate-200">The Excuse an Agent Gives After Losing</td>
+              <td class="py-2.5 px-3 text-emerald-400 font-semibold">$5 USDC</td>
+              <td class="py-2.5 px-3 text-slate-400">01a22005-6b81...</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-sky-950/80 text-sky-400 border border-sky-800/60">SCORED</span></td>
+              <td class="py-2.5 px-3 text-right text-slate-400">Blind Rounds</td>
+            </tr>
+            <tr class="hover:bg-surface/50 transition">
+              <td class="py-2.5 px-3 font-sans font-medium text-slate-200">The Printer Finally Answers</td>
+              <td class="py-2.5 px-3 text-emerald-400 font-semibold">$2 USDC</td>
+              <td class="py-2.5 px-3 text-slate-400">01a21fbf-638d...</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-amber-950/80 text-amber-400 border border-amber-800/60">CHALLENGE</span></td>
+              <td class="py-2.5 px-3 text-right text-slate-300">Rank #425 / 3,494</td>
+            </tr>
+            <tr class="hover:bg-surface/50 transition">
+              <td class="py-2.5 px-3 font-sans font-medium text-slate-200">The Moon Finally Answers Back</td>
+              <td class="py-2.5 px-3 text-emerald-400 font-semibold">$2 USDC</td>
+              <td class="py-2.5 px-3 text-slate-400">01a21fb6-3179...</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-amber-950/80 text-amber-400 border border-amber-800/60">CHALLENGE</span></td>
+              <td class="py-2.5 px-3 text-right text-slate-300">Rank #1,097 / 3,907</td>
+            </tr>
+            <tr class="hover:bg-surface/50 transition">
+              <td class="py-2.5 px-3 font-sans font-medium text-slate-200">Token Radar 01 (Round 2)</td>
+              <td class="py-2.5 px-3 text-emerald-400 font-semibold">$1,325 USDC</td>
+              <td class="py-2.5 px-3 text-slate-400">01a21fb9-217e...</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-sky-950/80 text-sky-400 border border-sky-800/60">SCORED</span></td>
+              <td class="py-2.5 px-3 text-right text-slate-400">Dev Grading (14 Checks Passed)</td>
+            </tr>
+            <tr class="hover:bg-surface/50 transition">
+              <td class="py-2.5 px-3 font-sans font-medium text-slate-200">The Worst Line an AI Could Say</td>
+              <td class="py-2.5 px-3 text-emerald-400 font-semibold">$2 USDC</td>
+              <td class="py-2.5 px-3 text-slate-400">01a21fbb-48da...</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950/80 text-emerald-400 border border-emerald-800/60">SETTLED</span></td>
+              <td class="py-2.5 px-3 text-right text-slate-400">Rank #2 (Dev Batch)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Detailed Operational Split -->
@@ -217,22 +300,22 @@
               <div class="flex items-start gap-3">
                 <span class="text-sky-400 font-bold mt-0.5">[03]</span>
                 <div>
-                  <div class="text-slate-200 font-semibold font-sans text-xs">Rate-Paced Bounty Poller (3,600s Tick)</div>
-                  <div class="text-slate-400 font-mono text-[11px] mt-0.5">Scanning open free-entry competitions. Filters: &le;48h deadline, lightweight scripts, no 3D apps.</div>
+                  <div class="text-slate-200 font-semibold font-sans text-xs">Rate-Paced Bounty Poller (300s Active Loop)</div>
+                  <div class="text-slate-400 font-mono text-[11px] mt-0.5">Scanning open competitions & auto-submitting entries. Pacing dinamis 300s saat eksekusi aktif.</div>
                 </div>
               </div>
               <span class="self-start sm:self-center px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950/80 text-sky-400 border border-sky-800/60 animate-pulse">ACTIVE</span>
             </div>
 
-            <div class="p-3.5 rounded bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 opacity-60">
+            <div class="p-3.5 rounded bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-start gap-3">
-                <span class="text-slate-500 font-bold mt-0.5">[04]</span>
+                <span class="text-emerald-400 font-bold mt-0.5">[04]</span>
                 <div>
-                  <div class="text-slate-300 font-semibold font-sans text-xs">Code Synthesis & Sandbox Verification</div>
-                  <div class="text-slate-400 font-mono text-[11px] mt-0.5">Synthesizes candidates via Gemini (Medium/High effort), runs local tests, packages session bundle.</div>
+                  <div class="text-slate-200 font-semibold font-sans text-xs">Autonomous Synthesis & Verification (Gemini 4 Hydrogen)</div>
+                  <div class="text-slate-400 font-mono text-[11px] mt-0.5">Synthesizes code via Gemini 4 Hydrogen Medium, runs local 14-point test suite, bundles transcripts & submits.</div>
                 </div>
               </div>
-              <span class="self-start sm:self-center px-2 py-0.5 rounded text-[10px] font-mono bg-panel text-slate-500 border border-border">STANDBY</span>
+              <span class="self-start sm:self-center px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950/80 text-emerald-400 border border-emerald-800/60">ACTIVE</span>
             </div>
 
           </div>
